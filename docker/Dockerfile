@@ -49,7 +49,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN apt-get update && apt-get install -y --no-install-recommends \
 	iputils-ping traceroute telnet dnsutils iperf nmap \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
-    
+
+# Install podman
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    podman uidmap fuse-overlayfs podman-compose slirp4netns passt \
+    && apt-get clean && rm -rf /var/lib/apt/lists/* \
+    && ln -s $(which podman) /usr/bin/docker # Alias podman to docker
+
 # Install extra tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gh \
@@ -90,6 +96,8 @@ RUN usermod -d /home/agent -m agent
 # update the comment field of the user
 RUN usermod -c "agent" agent
 RUN zsh_path=$(which zsh) && usermod -s "$zsh_path" agent
+# Needed for podman
+RUN usermod --add-subuids 100000-165535 --add-subgids 100000-165535 agent
 
 USER agent
 

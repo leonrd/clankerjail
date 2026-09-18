@@ -27,12 +27,7 @@ parse_flags "$@"
 
 msb run clankerjail \
   --env TZ=$(get_tz) \
-  --env ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL}" \
-  $( [ -n "${ANTHROPIC_API_KEY}" ] && echo "--secret ANTHROPIC_API_KEY@api.anthropic.com" ) \
-  --env OPENAI_BASE_URL="${OPENAI_BASE_URL}" \
-  $( [ -n "${OPENAI_API_KEY}" ] && echo "--secret OPENAI_API_KEY@api.openai.com" ) \
-  --env OPENROUTER_BASE_URL="${OPENROUTER_BASE_URL}" \
-  $( [ -n "${OPENAI_API_KEY}" ] && echo "--secret OPENAI_API_KEY@api.openai.com" ) \
+  $( [ -n "${OPENROUTER_API_KEY}" ] && echo "--secret OPENROUTER_API_KEY@openrouter.ai" ) \
   $( [ -n "${NEURALWATT_API_KEY}" ] && echo "--secret NEURALWATT_API_KEY@api.neuralwatt.com" ) \
   --tmpfs /tmp:4G:nodev,nosuid \
   --mount-named agent-home:/home/agent:kind=disk,size=20G \

@@ -1,0 +1,1 @@
+clankerjail --name clankerjail-default --cpus 4 --memory 32G --net-rule "allow@public" --net-rule "allow@host:tcp:${LLAMA_ARG_PORT:-9931}" "$@"

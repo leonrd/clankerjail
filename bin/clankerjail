@@ -11,7 +11,12 @@ parse_flags() {
   while [[ $# -gt 0 ]]; do
     case "$1" in
       -w|--workspace)
-        WORKSPACE="${arg}"
+        if [[ $# -lt 2 ]]; then
+          printf 'error: %s requires a value\n' "$1" >&2
+          return 1
+        fi
+        WORKSPACE="$2"
+        shift 2
         ;;
       *)
         extra_args+=("$1")
@@ -38,7 +43,7 @@ msb run clankerjail \
   $( [ -n "${NEURALWATT_API_KEY}" ] && echo "--secret NEURALWATT_API_KEY@api.neuralwatt.com" ) \
   --tmpfs /tmp:4G:nodev,nosuid \
   --mount-dir "${CLANKERJAIL_AGENT_USER_HOME_DIR:-${CLANKERJAIL_STATE_DIR:-${HOME}/.local/state/clankerjail}/home/agent}:/home/agent:host-perms=mirror" \
-  $( [ -n "${WORKSPACE}" ] && echo "--mount-dir ${WORKSPACE}:/workspace" -w "/workspace" ) \
+  $( [ -n "${WORKSPACE}" ] && echo "--mount-dir ${WORKSPACE}:/workspace" ) \
   --net-default-egress deny \
   --net-rule "allow@public:tcp:443" \
   --net-rule "allow@host:udp:53" \

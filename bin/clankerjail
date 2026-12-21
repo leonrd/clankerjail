@@ -42,7 +42,7 @@ msb run clankerjail \
   $( [ -n "${OPENROUTER_API_KEY}" ] && echo "--secret OPENROUTER_API_KEY@openrouter.ai" ) \
   $( [ -n "${NEURALWATT_API_KEY}" ] && echo "--secret NEURALWATT_API_KEY@api.neuralwatt.com" ) \
   --tmpfs /tmp:4G:nodev,nosuid \
-  --mount-dir "${CLANKERJAIL_AGENT_USER_HOME_DIR:-${CLANKERJAIL_STATE_DIR:-${HOME}/.local/state/clankerjail}/home/agent}:/home/agent:host-perms=mirror" \
+  --mount-dir "${CLANKERJAIL_AGENT_USER_HOME_DIR:-${CLANKERJAIL_STATE_DIR:-${HOME}/.local/state/clankerjail}/home/agent}:/home/agent:host-perms=mirror,quota=100G" \
   $( [ -n "${WORKSPACE}" ] && echo "--mount-dir ${WORKSPACE}:/workspace" ) \
   --net-default-egress deny \
   --net-rule "allow@public:tcp:443" \

@@ -78,6 +78,11 @@ RUN ARCH=$(dpkg --print-architecture) \
     google-chrome-stable \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
+# Install Ada tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgmp-dev \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 RUN zsh_path=$(which zsh) \
     && grep -qF "$zsh_path" /etc/shells || echo "$zsh_path" >> /etc/shells
 

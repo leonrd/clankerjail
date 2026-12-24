@@ -23,7 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install basic tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    man-db less sed curl wget git vim nano make bash tmux dtach unzip gnupg gnupg2 bc \
+    man-db less sed curl wget git vim nano make bash tmux dtach unzip gnupg gnupg2 bc xxd \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install awesome tools
